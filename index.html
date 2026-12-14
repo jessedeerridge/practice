@@ -3210,6 +3210,7 @@ const conversationPracticeData = {
     ["🖊️名前🙏", ["ペン", "で", "なまえ", "を", "かいて", "ください"], ["かき", "ましょう"]],
     ["🍛🤷", ["カレー", "の", "つくり", "かた", "が", "わかりません"], ["つくって", "を"]],
     ["👉🖨️🤷", ["これ", "の", "つかい", "かた", "が", "わかりません"], ["つかって", "を"]],
+    ["🫳🍽️🙏", ["テーブル", "に", "おさら", "を", "おいて", "ください"], ["おきて", "で"]],
     ["👉🍽️🍽️🍽️❓", ["どの", "おさら", "ですか"], ["どれ", "ますか"]],
     ["👉🥛🥛🥛❓", ["どの", "コップ", "ですか"], ["どれ", "ました"]],
     ["🔎 🧂🫙🥣❓", ["しお", "は", "どれ", "ですか"], ["どの", "なに"]],
@@ -3233,6 +3234,12 @@ function openConversationTopic(topic) {
 
 function formatConversationPrompt(prompt) {
   return escapeHtml(prompt)
+    .replace("🫳🍽️", `<span style="position:relative;top:-.45em">🫳</span><svg viewBox="0 0 64 64" width="1.3em" height="1.3em" style="vertical-align:-0.28em" role="img" aria-label="テーブルの上のおさら"><g transform="translate(9 4) scale(.8)">
+<ellipse cx="29" cy="23" rx="27" ry="15" fill="#b3c2cf"/>
+<ellipse cx="29" cy="20" rx="27" ry="15" fill="#fff" stroke="#96abba" stroke-width="1.5"/>
+<ellipse cx="29" cy="20" rx="19" ry="10" fill="#e1ebf2" stroke="#bccdd9"/>
+<ellipse cx="29" cy="21.5" rx="17" ry="8" fill="#fafcff"/>
+</g><path d="M10 40v20M54 40v20" stroke="#98653d" stroke-width="6" stroke-linecap="round"/><rect x="3" y="35" width="58" height="8" rx="3" fill="#c18b56" stroke="#98653d" stroke-width="1.5"/></svg>`)
     .replace("🚌1h", `<span class="town-travel"><span>🚌</span><span class="town-travel-time">1h</span></span>`)
     .replace("🚶‍➡️5m", `<span class="town-travel"><span>🚶‍➡️</span><span class="town-travel-time">5m</span></span>`)
     .replace("📷📱💻", `<span class="shopping-electronics"><span>📷</span><span>📱</span><span>💻</span></span>`)
